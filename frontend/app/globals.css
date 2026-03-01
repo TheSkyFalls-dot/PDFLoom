@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-inter: var(--font-inter);
+  --color-purple: #7c3aed;
+  --color-purple-light: #a855f7;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --purple:        #7c3aed;
+  --purple-light:  #a855f7;
+  --purple-soft:   rgba(124, 58, 237, 0.12);
+  --purple-glow:   rgba(124, 58, 237, 0.3);
+  --bg:            #0a0a0f;
+  --surface:       rgba(255, 255, 255, 0.04);
+  --surface-hover: rgba(255, 255, 255, 0.07);
+  --border:        rgba(255, 255, 255, 0.08);
+  --border-light:  rgba(255, 255, 255, 0.14);
+  --text:          #f4f4f5;
+  --text-muted:    #71717a;
+}
+
+html, body {
+  height: 100%;
+  font-family: var(--font-inter), sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ambient purple glow top + grain overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 65% 45% at 50% -5%, rgba(124,58,237,0.2) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 30% at 85% 85%, rgba(168,85,247,0.08) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.35;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.55s cubic-bezier(0.4,0,0.2,1) both;
+}
+
+.animate-fade-up-delay {
+  animation: fadeUp 0.55s 0.1s cubic-bezier(0.4,0,0.2,1) both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fadeUp 0.55s 0.2s cubic-bezier(0.4,0,0.2,1) both;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255,255,255,0.2);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+}
